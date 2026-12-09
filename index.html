@@ -342,6 +342,10 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
  .lines{margin-top:var(--s4)}
 }
 @media(max-width:360px){header .btn{padding:0 var(--s2);font-size:14px}.logo .mark{width:36px;height:36px}}
+.sticky .low{display:inline-flex;align-items:center;gap:6px;color:#D7261E;font-weight:600;font-size:13px}
+.sticky .low i{width:8px;height:8px;border-radius:50%;background:#D7261E;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.sticky .low i{animation:none}}
 </style>
 </head>
 <body>
@@ -566,7 +570,7 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
 </footer>
 
 <div class="sticky">
-  <div><b>BAILAO PILL</b>12.31, K2, Vilnius</div>
+  <div><b>BAILAO PILL</b><span class="low"><i></i>Running low</span></div>
   <a class="btn buy" href="#pricing">Buy now</a>
 </div>
 
