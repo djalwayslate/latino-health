@@ -362,6 +362,10 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
 .code{padding:0!important;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 7px,#fff 7px 9px) 50% 30%/84% 58% no-repeat,#fff!important;background-clip:border-box!important}
 .hero{padding-bottom:clamp(48px,6vw,96px)}
 @media(max-width:760px){.hero{padding-bottom:var(--s6)}}
+.portrait img{object-position:50% 40%}
+@media(max-width:760px){.portrait{aspect-ratio:4/5}}
+.av span{color:#FFFBEE;font-weight:600;font-size:14px;letter-spacing:.02em}
+.av{background:var(--blue)}
 </style>
 </head>
 <body>
@@ -455,7 +459,7 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
 
 <section class="band doc" id="doctor">
   <div class="wrap">
-    <div class="portrait"><img src="assets/dr_bailao.jpg" alt="Dr. Bailão, arms crossed, white coat, gold grills" width="720" height="900" loading="lazy" decoding="async"></div>
+    <div class="portrait"><img src="assets/dr_bailao.jpg" alt="Dr. Bailão in a white coat, mask and blue gloves" width="864" height="1080" decoding="async"></div>
     <div>
       <h2>Meet our doctor</h2>
       <p><b>Dr. Bailão, MD (Mais Dança)*</b></p>
@@ -644,10 +648,10 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
     ["Dr. Perreo", "Hip specialist", "Full mobility in 4 minutes.", "dr_perreo"],
     ["Dr. 05:00", "Morning ward", "Patients still dancing at dawn.", "dr_0500"],
     ["Dr. Afterparty", "Intensive care", "Discharged at 12:00. Most came back.", "dr_afterparty"],
-    ["Dr. Bailão", "Our doctor", "I reviewed this product independently. I also invented it.", "dr_bailao"]
+    ["Dr. Bailão", "Our doctor", "I reviewed this product independently. I also invented it.", "dr_bailao_av"]
   ];
   document.getElementById("revs").innerHTML = revs.map(r =>
-    '<div class="rev"><div class="who"><div class="av"><img src="assets/' + r[3] + '.jpg" alt="" width="88" height="88" loading="lazy" decoding="async"></div><div><b>' + r[0] + '</b><span class="small">' + r[1] + '</span></div></div><div class="stars">★★★★★</div><span class="ver">✓ Verified expert</span><p>' + r[2] + "</p></div>"
+    '<div class="rev"><div class="who"><div class="av">' + (r[3] === "dr_bailao_av" ? '<img src="assets/dr_bailao_av.jpg" alt="" width="96" height="96" loading="lazy" decoding="async">' : '<span>' + r[0].replace('Dr. ', '').slice(0, 2).toUpperCase() + '</span>') + '</div><div><b>' + r[0] + '</b><span class="small">' + r[1] + '</span></div></div><div class="stars">★★★★★</div><span class="ver">✓ Verified expert</span><p>' + r[2] + "</p></div>"
   ).join("");
 
   const faqs = [
