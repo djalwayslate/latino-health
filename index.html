@@ -246,7 +246,7 @@ footer .disc{border-top:1.5px solid #FFFBEE55;padding-top:18px;font-size:14px;ma
         <a class="btn buy" href="#pricing">Buy BAILAO PILL</a>
         <a class="btn ghost" href="#quiz">Take the personal quiz</a>
       </div>
-      <div class="trust"><span>1 night warranty</span><span>Free delivery to K2</span><span>30-day money back guarantee*</span></div>
+      <div class="trust"><span>30-day money back guarantee*</span></div>
       <p class="small">*No refunds.</p>
     </div>
     <div class="stage">
@@ -467,7 +467,7 @@ footer .disc{border-top:1.5px solid #FFFBEE55;padding-top:18px;font-size:14px;ma
     document.querySelectorAll("a.buy").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
   }
 
-  const bar = ["FREE DELIVERY TO K2", "CHRISTMAS DOSE: 12.25 KAUNAS", "1 NIGHT WARRANTY", "30-DAY MONEY BACK GUARANTEE*", "*NO REFUNDS", "CLINICALLY UNPROVEN", "DANCEFLOOR TESTED"];
+  const bar = ["CHRISTMAS DOSE: 12.25 KAUNAS", "30-DAY MONEY BACK GUARANTEE*", "*NO REFUNDS", "CLINICALLY UNPROVEN", "DANCEFLOOR TESTED"];
   const once = bar.map(t => "<span>" + t + "</span>").join("");
   document.getElementById("mq").innerHTML = once + once + once + once;
 
