@@ -390,6 +390,29 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
 .sp-host{position:absolute;left:0;top:0;width:300px;height:80px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1}
 @media (prefers-reduced-motion:reduce){.disc>svg,.rxplay.on .eq i{animation:none}}
 @media(max-width:760px){.track{max-width:none}}
+/* footer v2 */
+footer{padding:clamp(64px,8vw,96px) max(5vw,20px) var(--s6)}
+footer .wrap{display:block}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);flex-wrap:wrap}
+.ft-label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FFFBEEb3;margin-bottom:var(--s2)}
+footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em;line-height:1;text-transform:uppercase}
+.ft-cta{display:flex;gap:var(--s2);flex-wrap:wrap}
+.ft-ghost{background:transparent;color:#FFFBEE;box-shadow:inset 0 0 0 1px #FFFBEE80}
+.ft-ghost:hover{background:#FFFBEE14}
+.legal{margin-top:var(--s8);padding-top:var(--s3);border-top:1px solid #FFFBEE33;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.legal p{margin:0;font-size:12px;line-height:1.5;color:#FFFBEEb3;max-width:none}
+.legal b{color:#FFFBEE}
+.ft-bottom{margin-top:var(--s6);display:flex;gap:var(--s3);flex-wrap:wrap;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FFFBEE80}
+@media(max-width:760px){.ft-cta{width:100%}.ft-cta .btn{flex:1 1 100%}.legal{grid-template-columns:1fr;margin-top:var(--s6)}}
+/* pricing + logo fixes */
+.plan .btn{width:100%;white-space:nowrap;padding:0 var(--s3);margin-top:auto}
+.plan>*:nth-last-child(2){margin-bottom:var(--s3)}
+.plan .small,.plan p{hyphens:none;-webkit-hyphens:none}
+.plan h3{text-wrap:balance}
+.price .wrap{align-items:stretch}
+.guar{justify-content:center;text-align:center}
+.logo{gap:6px}
+.logo .mark{width:44px;height:44px}
 </style>
 </head>
 <body>
@@ -398,7 +421,7 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Latino Health home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 16h10v9h9v10h-9v9H19v-9h-9V25h9z" fill="#EE4700"/><path transform="rotate(-10 24 8)" d="M13 13l1.6-9.5 5 4.8L24 1.5l4.4 6.8 5-4.8L35 13z" fill="#3D619E"/></svg><span class="wm"><span>latino<b>health</b><sup>™</sup></span></span></a>
+    <a class="logo" href="#top" aria-label="Latino Health home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 16h10v9h9v10h-9v9H19v-9h-9V25h9z" fill="#EE4700"/><path transform="translate(0 3) rotate(-10 24 8)" d="M13 13l1.6-9.5 5 4.8L24 1.5l4.4 6.8 5-4.8L35 13z" fill="#3D619E"/></svg><span class="wm"><span>latino<b>health</b><sup>™</sup></span></span></a>
     <nav>
       <a href="#how">How it works</a>
       <a href="#doctor">Our doctor</a>
@@ -573,6 +596,7 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
   <div class="wrap">
     <div style="grid-column:1/-1"><h2>Choose your treatment</h2><p>Limited doses. The price rises every release.</p></div>
     <div class="plan">
+      <span class="pill" style="background:var(--ink)">Vilnius</span>
       <h3>Single dose</h3>
       <p>One patient. One night. K2.</p>
       <a class="btn buy" href="#pricing">Buy 1 dose</a>
@@ -588,7 +612,7 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
       <span class="pill" style="background:var(--blue)">Kaunas</span>
       <h3>Christmas dose</h3>
       <p>Early treatment. 12.25, Metropolis, Kaunas, 22:00.</p>
-      <p class="small">Latino Kings X-MASS.</p>
+      <p class="small">Latino Kings X&#8209;MASS.</p>
       <a class="btn buy-xmas" href="#pricing">Buy Christmas dose</a>
     </div>
     <div class="guar"><b>30-day money back guarantee*</b><span class="small">*No refunds.</span></div>
@@ -606,15 +630,22 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
 
 <footer>
   <div class="wrap">
-    <div class="big">G.O.A.T NYE<br>12.31, VILNIUS / K2</div>
-    <p><b>Also: LATINO KINGS X-MASS, 12.25, KAUNAS / METROPOLIS.</b></p>
-    <p>BIG BOI STUDIOS PRESENTS. LATINO KINGS. N19.</p>
-    <a class="btn buy" href="#pricing" style="justify-self:start">Tickets</a>
-    <div class="disc">
+    <div class="ft-top">
+      <div>
+        <small class="ft-label">Next dose</small>
+        <div class="big">G.O.A.T NYE<br>12.31, Vilnius / K2</div>
+      </div>
+      <div class="ft-cta">
+        <a class="btn buy" href="#pricing">NYE tickets</a>
+        <a class="btn ft-ghost buy-xmas" href="#pricing">X-MASS 12.25, Kaunas</a>
+      </div>
+    </div>
+    <div class="legal">
       <p><b>Parody.</b> Latino Health is not a company, BAILAO PILL is not a medicine or a supplement, and Dr. Bailão is not a doctor. The only thing you can buy here is a ticket to a party.</p>
       <p>Visi veikėjai, įmonės ir įvykiai yra išgalvoti. Bet koks panašumas į tikrus asmenis ar įmones yra atsitiktinis.</p>
       <p>All characters, companies and events are fictional. Any resemblance to real people or companies is coincidental.</p>
     </div>
+    <div class="ft-bottom"><span>Big Boi Studios presents</span><span>Latino Kings</span><span>N19</span></div>
   </div>
 </footer>
 
