@@ -413,6 +413,22 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
 .guar{justify-content:center;text-align:center}
 .logo{gap:6px}
 .logo .mark{width:44px;height:44px}
+/* promo video */
+.promo{padding-top:0}
+.vid{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:28px;overflow:hidden;cursor:pointer;background:#e9e9e7}
+.vid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.vid:hover img{transform:scale(1.02)}
+.vid:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+.vid-play{position:absolute;left:50%;top:50%;width:88px;height:88px;translate:-50% -50%;border-radius:50%;background:var(--or);display:grid;place-items:center;box-shadow:0 10px 30px #14213D33;transition:transform .2s}
+.vid:hover .vid-play{transform:scale(1.06)}
+.vid-play svg{width:36px;height:36px;margin-left:4px}
+.vid-tag,.vid-soon{position:absolute;top:var(--s3);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.vid-tag{left:var(--s3);background:#14213D;color:#FFFBEE}
+.vid-soon{right:var(--s3);background:#FFFBEEe6;color:#14213D}
+.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:760px){.vid{border-radius:20px;aspect-ratio:4/5}.vid img{object-position:50% 30%}.vid-play{width:72px;height:72px}.vid-tag,.vid-soon{top:var(--s2)}.vid-tag{left:var(--s2)}.vid-soon{right:var(--s2)}}
+.vid-play{left:auto;top:auto;right:auto;bottom:var(--s3);left:var(--s3);translate:none;width:72px;height:72px}
+@media(max-width:760px){.vid-play{bottom:var(--s2);left:var(--s2);width:60px;height:60px}}
 </style>
 </head>
 <body>
@@ -480,6 +496,16 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
   </div>
 </section>
 
+<section class="band promo" id="promo">
+  <div class="wrap">
+    <button type="button" class="vid" id="vid" aria-label="Play the Latino Health commercial">
+      <img src="assets/promo_thumb.jpg" alt="Dr. Bailão in a hair net, mask and lab coat" width="1440" height="810" loading="lazy" decoding="async">
+      <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFBEE"/></svg></span>
+      <span class="vid-tag">The commercial</span>
+      <span class="vid-soon" id="vidsoon">Premieres soon</span>
+    </button>
+  </div>
+</section>
 <section class="band press">
   <div class="wrap">
     <b>As seen in:</b>
@@ -744,6 +770,19 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
   rxb.addEventListener("click", () => {
     if (sp) { sp.togglePlay(); rxb.classList.toggle("on"); }
     else window.open("https://open.spotify.com/track/" + TRACK, "_blank", "noopener");
+  });
+  // promo video: set VIDEO_URL to a YouTube/Vimeo embed or an .mp4 when the ad is ready
+  const VIDEO_URL = "";
+  const vid = document.getElementById("vid");
+  if (VIDEO_URL) document.getElementById("vidsoon").remove();
+  vid.addEventListener("click", () => {
+    if (!VIDEO_URL) return;
+    const isFile = /\.mp4($|\?)/.test(VIDEO_URL);
+    const el = document.createElement(isFile ? "video" : "iframe");
+    if (isFile) { el.src = VIDEO_URL; el.controls = true; el.autoplay = true; el.playsInline = true; }
+    else { el.src = VIDEO_URL + (VIDEO_URL.includes("?") ? "&" : "?") + "autoplay=1"; el.allow = "autoplay; fullscreen; picture-in-picture"; el.allowFullscreen = true; }
+    vid.querySelectorAll(".vid-play,.vid-tag").forEach(x => x.remove());
+    vid.appendChild(el);
   });
 }
 </script>
