@@ -295,6 +295,15 @@ h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.035em}
 .ben p{font-size:15px;color:#14213D99}
 .rev p{font-size:15px}
 summary{font-size:clamp(17px,1.4vw,19px)}
+/* mobile hardening */
+.hero{overflow:hidden}
+.bar{overflow:hidden}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between}
+@media(max-width:760px){.cta .btn{flex:1 1 100%}.hero h1{font-size:clamp(44px,13vw,64px)}.plan{padding:24px}.step{padding:24px}}
+@media(max-width:820px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+header .btn{white-space:nowrap}
+@media(max-width:360px){header .btn{padding:0 14px;font-size:14px}.logo .mark{width:36px;height:36px}}
+@media(max-width:820px){.sticky{transform:translateY(110%);transition:transform .25s ease}.sticky.on{transform:none}}
 </style>
 </head>
 <body>
@@ -596,6 +605,10 @@ summary{font-size:clamp(17px,1.4vw,19px)}
     ["Is any of this real?", "Only the party. Visi veikėjai, įmonės ir įvykiai yra išgalvoti."]
   ];
   document.getElementById("faqs").innerHTML = faqs.map(f => "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>").join("");
+  const st = document.querySelector(".sticky"), cta = document.querySelector(".hero .cta");
+  if (st && cta && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => st.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(cta);
+  } else if (st) st.classList.add("on");
 }
 </script>
 </body>
