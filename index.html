@@ -431,11 +431,11 @@ footer .disc{border-top:1.5px solid #FFFBEE55;padding-top:18px;font-size:14px;ma
 <script>
 {
   // Set the real Paysera NYE link here. Every buy button uses it.
-  const TICKETS_URL = "";
+  const TICKETS_URL = "https://tickets.paysera.com/lt/event/latino-kings-g-o-a-t-nye";
   const UTM = "utm_source=latinohealth&utm_medium=site&utm_campaign=nye_goat";
 
   // Set the real Paysera X-MASS (25.12, Metropolis Kaunas) link here.
-  const XMAS_URL = "";
+  const XMAS_URL = "https://tickets.paysera.com/lt/event/latino-kings-x-mass";
   if (XMAS_URL) {
     const u = XMAS_URL + (XMAS_URL.includes("?") ? "&" : "?") + UTM.replace("nye_goat", "xmas_kaunas");
     document.querySelectorAll("a.buy-xmas").forEach(a => { a.href = u; a.target = "_blank"; a.rel = "noopener"; });
