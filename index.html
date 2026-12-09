@@ -91,7 +91,12 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px}
 .press{padding-top:28px;padding-bottom:28px}
 .press .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
 .press b{font-size:14px}
-.slot{flex:1 1 120px;height:38px;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:12px;opacity:.6}
+.outlet{flex:1 1 130px;text-align:center;color:var(--ink);opacity:.55;font-size:22px;line-height:1;white-space:nowrap;filter:grayscale(1)}
+.o1{font-weight:900;letter-spacing:-.04em}.o1::after{content:"*";font-size:12px;vertical-align:top}
+.o2{font-weight:800;letter-spacing:.12em;font-size:18px}
+.o3{font-weight:700;font-style:italic;text-transform:lowercase}
+.o4{font-family:Georgia,serif;font-weight:700;font-size:20px}
+.o5{font-family:Georgia,serif;font-style:italic;font-size:21px}
 
 /* stats */
 .stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
@@ -262,7 +267,12 @@ footer .disc{border-top:1.5px solid #FFFBEE55;padding-top:18px;font-size:14px;ma
 <section class="band press">
   <div class="wrap">
     <b>As seen in:</b>
-    <div class="slot">nowhere</div><div class="slot">nowhere</div><div class="slot">nowhere</div><div class="slot">nowhere</div>
+    <span class="outlet o1">16min</span>
+    <span class="outlet o2">DELFINAS</span>
+    <span class="outlet o3">gerulis.lt</span>
+    <span class="outlet o4">Health Insaideris</span>
+    <span class="outlet o5">Vakaro Bailės</span>
+    <span class="small" style="flex-basis:100%">*Not real outlets. Neither is anything else here.</span>
   </div>
 </section>
 
