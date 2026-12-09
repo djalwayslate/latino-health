@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latino Health</title>
 <meta name="claude:search" content="A parody health product website for LATINO HEALTH, whose only product, BAILAO PILL, is a ticket to the Latino Kings G.O.A.T New Year's Eve party at K2 in Vilnius. It has a fake doctor, a personal quiz that gives everyone the same result, verified reviews, side effects, FAQ and a buy button that goes to tickets. Clean cream and blue pharmacy look with an orange pill box.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><path d=%22M19 16h10v9h9v10h-9v9H19v-9h-9V25h9z%22 fill=%22%23EE4700%22/><path transform=%22rotate(-10 24 8)%22 d=%22M13 13l1.6-9.5 5 4.8L24 1.5l4.4 6.8 5-4.8L35 13z%22 fill=%22%233D619E%22/></svg>">
 <meta name="description" content="BAILAO PILL. Clinically unproven. Dancefloor tested. 12.31, K2, Vilnius.">
 <style>
 /* VOICE: deadpan wellness brand, calm and clinical, the joke is in the words
@@ -39,8 +40,12 @@ p{margin:.6em 0;max-width:62ch}
 /* header */
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--blue)}
 header .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--blue)}
-.logo small{display:block;font-size:11px;font-weight:700;letter-spacing:0;color:var(--ink);opacity:.6}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--blue)}
+.logo .mark{width:48px;height:48px;flex:none}
+.wm>span{display:block;font-size:25px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.wm b{font-weight:400;letter-spacing:-.04em}
+.wm sup{font-size:10px;font-weight:700;letter-spacing:0;margin-left:1px}
+.wm small{display:block;font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--ink);opacity:.6;margin-top:3px}
 nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none}
 nav a:hover{color:var(--or)}
@@ -210,7 +215,7 @@ footer .disc{border-top:1.5px solid #FFFBEE55;padding-top:18px;font-size:14px;ma
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">LATINO HEALTH<small>by Latino Kings</small></a>
+    <a class="logo" href="#top" aria-label="Latino Health home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 16h10v9h9v10h-9v9H19v-9h-9V25h9z" fill="#EE4700"/><path transform="rotate(-10 24 8)" d="M13 13l1.6-9.5 5 4.8L24 1.5l4.4 6.8 5-4.8L35 13z" fill="#3D619E"/></svg><span class="wm"><span>latino<b>health</b><sup>™</sup></span><small>by Latino Kings</small></span></a>
     <nav>
       <a href="#how">How it works</a>
       <a href="#doctor">Our doctor</a>
@@ -455,7 +460,7 @@ footer .disc{border-top:1.5px solid #FFFBEE55;padding-top:18px;font-size:14px;ma
     document.querySelectorAll("a.buy").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
   }
 
-  const bar = ["FREE DELIVERY TO K2", "CHRISTMAS DOSE: 12.25 KAUNAS", "1 NIGHT WARRANTY", "NO REFUNDS ON HANGOVERS", "30-DAY MONEY BACK GUARANTEE*", "*NO REFUNDS", "CLINICALLY UNPROVEN", "DANCEFLOOR TESTED"];
+  const bar = ["FREE DELIVERY TO K2", "CHRISTMAS DOSE: 12.25 KAUNAS", "1 NIGHT WARRANTY", "30-DAY MONEY BACK GUARANTEE*", "*NO REFUNDS", "CLINICALLY UNPROVEN", "DANCEFLOOR TESTED"];
   const once = bar.map(t => "<span>" + t + "</span>").join("");
   document.getElementById("mq").innerHTML = once + once + once + once;
 
