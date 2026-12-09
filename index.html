@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latino Health</title>
+<meta name="claude:search" content="A parody health product website for LATINO HEALTH, whose only product, BAILAO PILL, is a ticket to the Latino Kings G.O.A.T New Year's Eve party at K2 in Vilnius. It has a fake doctor, a personal quiz that gives everyone the same result, verified reviews, side effects, FAQ and a buy button that goes to tickets. Clean cream and blue pharmacy look with an orange pill box.">
+<meta name="description" content="BAILAO PILL. Clinically unproven. Dancefloor tested. 12.31, K2, Vilnius.">
+<style>
+/* VOICE: deadpan wellness brand, calm and clinical, the joke is in the words
+   IDEA: a medicine box and its folded patient leaflet
+   PICTURE: the real BAILAO PILL box, big, tilted, on cream
+   COLOUR and TYPE: Big Boi cream #FFFBEE and blue #3D619E, box orange #EE4700 as the one accent; Helvetica
+   LAYOUT: rectangles like a box panel, thin blue rules, sticky buy bar on phones */
+:root{color-scheme:light;--bg:#FFFBEE;--ink:#14213D;--blue:#3D619E;--or:#EE4700;--line:#3D619E33;--card:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,48px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:.6em 0;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px);border-top:1.5px solid var(--blue)}
+.small{font-size:13px;opacity:.75}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:999px;font-size:17px;cursor:pointer}
+.btn:hover{background:#c93c00}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+
+/* bar */
+.bar{background:var(--blue);color:var(--bg);font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap}
+.bar div{display:inline-block;padding:9px 0;animation:mq 28s linear infinite}
+.bar span{padding:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bar div,.rays,.glint,.floor{animation:none}.cube{animation:none;transform:rotateX(-16deg) rotateY(-28deg)}}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--blue)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--blue)}
+.logo small{display:block;font-size:11px;font-weight:700;letter-spacing:0;color:var(--ink);opacity:.6}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--or)}
+header .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:820px){nav{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,88px);color:var(--blue)}
+.hero .lead{font-size:20px;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;font-weight:700}
+.trust span::before{content:"✓ ";color:var(--or)}
+.stage{position:relative;padding:6% 2%}
+/* 3D box: 100 x 52 x 22 mm */
+.stage{--w:min(34vw,440px);--h:calc(var(--w)*.52);--d:calc(var(--w)*.22);min-height:calc(var(--w)*.95);display:grid;place-items:center;overflow:visible}
+.rays{position:absolute;left:50%;top:50%;width:calc(var(--w)*1.5);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(#3D619E1F 0 9deg,transparent 9deg 18deg);animation:rays 30s linear infinite;-webkit-mask:radial-gradient(circle,#000 35%,transparent 70%);mask:radial-gradient(circle,#000 35%,transparent 70%)}
+@keyframes rays{to{rotate:360deg}}
+.scene{position:relative;width:var(--w);height:calc(var(--h) + var(--d));perspective:calc(var(--w)*3)}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 7s linear infinite}
+@keyframes spin{from{transform:rotateX(-16deg) rotateY(0deg)}to{transform:rotateX(-16deg) rotateY(360deg)}}
+.f{position:absolute;left:50%;top:50%;backface-visibility:hidden;background:var(--or);overflow:hidden}
+.fr,.bk{width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2)}
+.rt,.lt{width:var(--d);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--d)/-2)}
+.tp,.bt{width:var(--w);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--w)/-2)}
+.fr{transform:translateZ(calc(var(--d)/2));background:#fff url(assets/box_front.png) center/100% 100% no-repeat}
+.bk{transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:#fff;color:#333;font-size:calc(var(--w)*.03);line-height:1.3}
+.rt{transform:rotateY(90deg) translateZ(calc(var(--w)/2));background:var(--or) url(assets/box_side.png) center/100% 100% no-repeat}
+.lt{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));display:grid;place-items:center}
+.lt span{writing-mode:vertical-rl;rotate:180deg;color:#fff;font-weight:800;font-size:calc(var(--w)*.05);letter-spacing:.02em}
+.tp{transform:rotateX(90deg) translateZ(calc(var(--h)/2));background:#d93f00}
+.bt{transform:rotateX(-90deg) translateZ(calc(var(--h)/2));background:#c23800}
+.bkh{background:var(--or);color:#fff;font-weight:800;padding:4% 5%;font-size:calc(var(--w)*.04)}
+.bkb{padding:3% 5%;position:relative;height:100%}
+.bkb p{margin:0 0 2.4%;max-width:62%}
+.code{position:absolute;right:5%;top:30%;width:28%;height:38%;border:2px solid #000;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 7px,#fff 7px 9px);background-clip:content-box;padding:6% 6% 14%}
+.glint{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffaa 48%,transparent 60%);transform:translateX(-120%);animation:glint 3.5s ease-in-out infinite}
+@keyframes glint{55%,100%{transform:translateX(120%)}}
+.floor{position:absolute;left:10%;right:10%;bottom:calc(var(--w)*-.16);height:calc(var(--w)*.07);border-radius:50%;background:radial-gradient(#14213D44,transparent 70%);animation:floor 7s linear infinite}
+@keyframes floor{25%,75%{transform:scaleX(.55)}50%{transform:scaleX(1)}}
+@media(max-width:760px){.stage{--w:min(78vw,440px)}}
+.seal{position:absolute;left:0;top:2%;z-index:2;width:clamp(110px,16vw,150px);aspect-ratio:1;border-radius:50%;background:var(--blue);color:var(--bg);display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(12px,1.5vw,14px);line-height:1.15;padding:14px;transform:rotate(10deg)}
+.seal b{display:block;font-size:clamp(26px,3.6vw,34px)}
+.seal i{display:block;font-style:normal;font-size:10px;margin-top:4px;opacity:.8}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{order:-1}.seal{top:auto;left:auto;bottom:-6%;right:2%}}
+
+/* press */
+.press{padding-top:28px;padding-bottom:28px}
+.press .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.press b{font-size:14px}
+.slot{flex:1 1 120px;height:38px;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:12px;opacity:.6}
+
+/* stats */
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.stat{padding:8px 20px;border-left:1.5px solid var(--blue)}
+.stat b{display:block;font-size:clamp(40px,5vw,64px);color:var(--or);letter-spacing:-.04em;line-height:1}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.step{background:var(--card);border:1.5px solid var(--blue);padding:24px}
+.step em{font-style:normal;font-weight:800;color:var(--or);font-size:14px}
+.step h3{margin:10px 0 6px;font-size:24px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* doctor */
+.doc .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.portrait{aspect-ratio:4/5;background:var(--blue);color:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;position:relative}
+.portrait svg{width:55%;height:auto;opacity:.9}
+.portrait span{position:absolute;bottom:14px;left:0;right:0;font-size:12px;opacity:.7}
+.creds{list-style:none;padding:0;margin:20px 0 0;border-top:1.5px solid var(--line)}
+.creds li{padding:10px 0;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.creds li span:last-child{font-weight:700;text-align:right}
+blockquote{margin:22px 0 0;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.2;color:var(--blue)}
+@media(max-width:760px){.doc .wrap{grid-template-columns:1fr}.portrait{max-width:360px}}
+
+/* quiz */
+.quiz{background:var(--blue);color:var(--bg);border-top:0}
+.quiz h2{color:var(--bg)}
+.qcard{margin-top:28px;background:var(--bg);color:var(--ink);padding:clamp(20px,4vw,40px);max-width:760px}
+.prog{height:6px;background:#3D619E22;margin-bottom:22px}.prog i{display:block;height:100%;background:var(--or);transition:width .3s}
+.qcard h3{font-size:clamp(22px,3vw,30px);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:52px;text-align:left;padding:12px 18px;font:inherit;font-weight:700;background:var(--card);color:var(--ink);border:1.5px solid var(--blue);cursor:pointer}
+.opts button:hover{background:#3D619E14}
+.result{display:none}
+.result.on{display:block}
+.rx{border:2px solid var(--or);padding:20px;margin:16px 0 20px;font-size:18px}
+.rx b{color:var(--or)}
+
+/* benefits */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.ben{border-top:4px solid var(--or);padding-top:16px}
+.ben .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--blue);color:var(--bg);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.rev{background:var(--card);border:1.5px solid var(--line);padding:20px}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--blue);flex:none;display:grid;place-items:center}
+.av svg{width:60%}
+.who b{display:block;font-size:15px}
+.ver{font-size:12px;font-weight:700;color:var(--or)}
+.stars{color:var(--or);letter-spacing:2px}
+.rev p{font-size:16px}
+@media(max-width:900px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.revs{grid-template-columns:1fr}}
+
+/* founder */
+.founder{background:var(--ink);color:var(--bg);border-top:0}
+.founder h2{color:var(--bg)}
+.lines{display:grid;gap:4px;margin-top:30px}
+.lines p{margin:0;max-width:none;font-size:clamp(28px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.lines p:nth-child(even){color:var(--or)}
+
+/* leaflet */
+.leaf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;border:1.5px solid var(--blue);background:var(--card)}
+.leaf>div{padding:24px;border-right:1.5px solid var(--blue)}
+.leaf>div:last-child{border-right:0}
+.leaf ul{padding-left:18px;margin:10px 0 0}
+.leaf li{margin:6px 0}
+@media(max-width:820px){.leaf{grid-template-columns:1fr}.leaf>div{border-right:0;border-bottom:1.5px solid var(--blue)}.leaf>div:last-child{border-bottom:0}}
+
+/* pricing */
+.price .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{background:var(--card);border:1.5px solid var(--blue);padding:28px;display:flex;flex-direction:column;gap:8px}
+.plan.hot{border:2.5px solid var(--or)}
+.plan .pill{align-self:flex-start;background:var(--or);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:28px}
+.plan .btn{margin-top:auto}
+.guar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:18px 0 0}
+.guar b{font-size:clamp(20px,2.6vw,28px);color:var(--blue)}
+@media(max-width:900px){.price .wrap{grid-template-columns:1fr}}
+
+/* faq */
+details{border-bottom:1.5px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--or);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px}
+.faqs{max-width:820px;margin-top:24px}
+
+/* footer */
+footer{background:var(--blue);color:var(--bg);padding:48px max(5vw,16px) 110px}
+footer .wrap{display:grid;gap:18px}
+footer .big{font-size:clamp(28px,5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1}
+footer .disc{border-top:1.5px solid #FFFBEE55;padding-top:18px;font-size:14px;max-width:80ch}
+
+/* sticky buy */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1.5px solid var(--blue)}
+.sticky div{font-size:13px;line-height:1.25}
+.sticky b{display:block;font-size:15px}
+.sticky .btn{margin-left:auto;min-height:48px;padding:0 20px;font-size:15px;white-space:nowrap}
+@media(max-width:820px){.sticky{display:flex}}
+</style>
+</head>
+<body>
+
+<div class="bar" aria-hidden="true"><div id="mq"></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">LATINO HEALTH<small>by Latino Kings</small></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#doctor">Our doctor</a>
+      <a href="#quiz">Personal plan</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn buy" href="#pricing">Buy now</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="band hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Feel better in 1 night.</h1>
+      <p class="lead">BAILAO PILL. One dose. Take at 23:59 on 31.12. Effects last until 12:00 on 1 January. Clinically unproven. Dancefloor tested.</p>
+      <div class="cta">
+        <a class="btn buy" href="#pricing">Buy BAILAO PILL</a>
+        <a class="btn ghost" href="#quiz">Take the personal quiz</a>
+      </div>
+      <div class="trust"><span>1 night warranty</span><span>Free delivery to K2</span><span>30-day money back guarantee*</span></div>
+      <p class="small">*No refunds.</p>
+    </div>
+    <div class="stage">
+      <div class="rays" aria-hidden="true"></div>
+      <div class="scene" role="img" aria-label="BAILAO PILL box by Latino Health spinning in 3D">
+        <div class="cube">
+          <div class="f fr"><i class="glint"></i></div>
+          <div class="f bk">
+            <div class="bkh">LATINO HEALTH | NYE G.O.A.T</div>
+            <div class="bkb">
+              <p><b>Indications:</b> 2026.</p>
+              <p><b>Dosage:</b> 1 tablet at 23:59, 31.12.</p>
+              <p><b>Ingredients:</b> funk carioca, bass, sweat.</p>
+              <p><b>Warnings:</b> may cause dancing until 12:00.</p>
+              <p>Keep out of reach of people who leave at 02:00.</p>
+              <span class="code"></span>
+            </div>
+          </div>
+          <div class="f rt"></div>
+          <div class="f lt"><span>BAILAO PILL</span></div>
+          <div class="f tp"></div>
+          <div class="f bt"></div>
+        </div>
+        <div class="floor"></div>
+      </div>
+      <div class="seal"><span><b>30</b>DAY MONEY BACK GUARANTEE<i>*no refunds</i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band press">
+  <div class="wrap">
+    <b>As seen in:</b>
+    <div class="slot">nowhere</div><div class="slot">nowhere</div><div class="slot">nowhere</div><div class="slot">nowhere</div>
+  </div>
+</section>
+
+<section class="band stats">
+  <div class="wrap">
+    <div class="stat"><b>0</b>doctors consulted</div>
+    <div class="stat"><b>100%</b>of reviews written by us</div>
+    <div class="stat"><b>1 in 3</b>gastrodaktarai rekomenduoja išgerti BAILAO PILL ir pašokti</div>
+    <div class="stat"><b>12h</b>of treatment, 00:00 to 12:00</div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p>Science has spent centuries on this. We spent one evening. Here is what we found.</p>
+    <div class="steps">
+      <div class="step"><em>01/03</em><h3>Buy</h3><p>One dose per person. Or Group therapy for four. Doses run out, then the price goes up.</p></div>
+      <div class="step"><em>02/03</em><h3>Take at 23:59</h3><p>31.12, K2, Vilnius. Do not take alone. Do not take sitting down.</p></div>
+      <div class="step"><em>03/03</em><h3>Wake up in 2027</h3><p>Results visible by 01:00. Voice usually returns by 3 January.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band doc" id="doctor">
+  <div class="wrap">
+    <div class="portrait">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="18" fill="#FFFBEE"/><path d="M14 98c0-24 16-38 36-38s36 14 36 38z" fill="#FFFBEE"/><path d="M42 62l8 14 8-14" fill="none" stroke="#3D619E" stroke-width="4"/><circle cx="50" cy="84" r="5" fill="#EE4700"/></svg>
+      <span>Photo from the shoot goes here</span>
+    </div>
+    <div>
+      <h2>Meet our doctor</h2>
+      <p><b>Dr. Bailão, MD (Mais Dança)*</b></p>
+      <p class="small">*Not a doctor.</p>
+      <ul class="creds">
+        <li><span>Medical school</span><span>Self-certified</span></li>
+        <li><span>Years on the dancefloor</span><span>Too many</span></li>
+        <li><span>Patients treated</span><span>Everyone at K2</span></li>
+        <li><span>Medical books read</span><span>0</span></li>
+      </ul>
+      <blockquote>"I prescribe one dose of BAILAO PILL to every patient. I do not ask questions. That is my method."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2>Your personal plan</h2>
+    <p>5 questions. A plan built only for you. Like everyone else's.</p>
+    <div class="qcard" aria-live="polite">
+      <div class="prog"><i id="bar" style="width:0%"></i></div>
+      <div id="q">
+        <h3 id="qt"></h3>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="result" id="res">
+        <h3>Your personal plan is ready.</h3>
+        <div class="rx" id="rx"></div>
+        <a class="btn buy" href="#pricing">Get my plan</a>
+        <button class="btn ghost" id="again" type="button" style="margin-left:8px">Try again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="benefits">
+  <div class="wrap">
+    <h2>What it does for you</h2>
+    <div class="grid4">
+      <div class="ben"><span class="tag">Stress</span><h3>Gone by 01:00</h3><p>All of 2026, processed in one night.</p></div>
+      <div class="ben"><span class="tag">Sleep</span><h3>None</h3><p>Clinically. We checked.</p></div>
+      <div class="ben"><span class="tag">Focus</span><h3>On the floor</h3><p>Only on the floor. Nowhere else.</p></div>
+      <div class="ben"><span class="tag">Hips</span><h3>Full mobility</h3><p>Treat your hips like they owe you money.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="wrap">
+    <h2>9 out of 9 doctors recommend it.</h2>
+    <p>Every doctor is verified. By us. Same photo? Coincidence.</p>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
+
+<section class="band founder" id="founder">
+  <div class="wrap">
+    <h2>A word from our founder</h2>
+    <p>We asked our founder about the reviews, the doctor and the quiz. He said:</p>
+    <div class="lines">
+      <p>"I'm just an emotional guy."</p>
+      <p>"Aš apie tai nieko nežinojau."</p>
+      <p>"Scalinam."</p>
+      <p>"PPP."</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="leaflet">
+  <div class="wrap">
+    <h2>Patient leaflet</h2>
+    <p>Read before use. Or don't. Nobody reads these.</p>
+    <div class="leaf">
+      <div><h3>Dosage</h3><ul><li>1 tablet a year</li><li>Take at 23:59, 31.12</li><li>Not before. Not alone.</li></ul></div>
+      <div><h3>Ingredients</h3><ul><li>Funk carioca</li><li>Bass</li><li>Sweat (not yours)</li><li>140 BPM</li></ul></div>
+      <div><h3>Side effects</h3><ul><li>Hip mobility</li><li>No voice on 1 January</li><li>Waking up at 12:00</li><li>Texting your ex at 05:00</li><li>Wanting a second dose in 2027</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band price" id="pricing">
+  <div class="wrap">
+    <div style="grid-column:1/-1"><h2>Choose your treatment</h2><p>Doses are limited. Each release costs more than the last. Prices on the pharmacy page.</p></div>
+    <div class="plan">
+      <h3>Single dose</h3>
+      <p>1 BAILAO PILL. One patient. One night at K2.</p>
+      <p class="small">Price goes up every release.</p>
+      <a class="btn buy" href="#pricing">Buy 1 dose</a>
+    </div>
+    <div class="plan hot">
+      <span class="pill">Group therapy</span>
+      <h3>3+1 dose pack</h3>
+      <p>Four patients, one scan. The group enters together. Recovery is faster with friends.</p>
+      <p class="small">Limited packs.</p>
+      <a class="btn buy" href="#pricing">Buy group therapy</a>
+    </div>
+    <div class="plan xmas">
+      <span class="pill" style="background:var(--blue)">Early treatment</span>
+      <h3>Christmas dose</h3>
+      <p>For Kaunas patients who can't wait until NYE. 25.12, Metropolis, Kaunas, from 22:00.</p>
+      <p class="small">Latino Kings X-MASS. Separate prescription.</p>
+      <a class="btn buy-xmas" href="#pricing">Buy Christmas dose</a>
+    </div>
+    <div class="guar"><b>30-day money back guarantee*</b><span class="small">*No refunds. We're not like that. Also there is no subscription. We're not like that either.</span></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faqs" id="faqs"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">G.O.A.T NYE<br>12.31, VILNIUS / K2</div>
+    <p><b>Also: LATINO KINGS X-MASS, 12.25, KAUNAS / METROPOLIS.</b></p>
+    <p>BIG BOI STUDIOS PRESENTS. LATINO KINGS. N19.</p>
+    <a class="btn buy" href="#pricing" style="justify-self:start">Tickets</a>
+    <div class="disc">
+      <p><b>Parody.</b> Latino Health is not a company, BAILAO PILL is not a medicine or a supplement, and Dr. Bailão is not a doctor. The only thing you can buy here is a ticket to a party.</p>
+      <p>Visi veikėjai, įmonės ir įvykiai yra išgalvoti. Bet koks panašumas į tikrus asmenis ar įmones yra atsitiktinis.</p>
+      <p>All characters, companies and events are fictional. Any resemblance to real people or companies is coincidental.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div><b>BAILAO PILL</b>12.31, K2, Vilnius</div>
+  <a class="btn buy" href="#pricing">Buy now</a>
+</div>
+
+<script>
+{
+  // Set the real Paysera NYE link here. Every buy button uses it.
+  const TICKETS_URL = "";
+  const UTM = "utm_source=latinohealth&utm_medium=site&utm_campaign=nye_goat";
+
+  // Set the real Paysera X-MASS (25.12, Metropolis Kaunas) link here.
+  const XMAS_URL = "";
+  if (XMAS_URL) {
+    const u = XMAS_URL + (XMAS_URL.includes("?") ? "&" : "?") + UTM.replace("nye_goat", "xmas_kaunas");
+    document.querySelectorAll("a.buy-xmas").forEach(a => { a.href = u; a.target = "_blank"; a.rel = "noopener"; });
+  }
+  if (TICKETS_URL) {
+    const url = TICKETS_URL + (TICKETS_URL.includes("?") ? "&" : "?") + UTM;
+    document.querySelectorAll("a.buy").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+  }
+
+  const bar = ["FREE DELIVERY TO K2", "CHRISTMAS DOSE: 12.25 KAUNAS", "1 NIGHT WARRANTY", "NO REFUNDS ON HANGOVERS", "30-DAY MONEY BACK GUARANTEE*", "*NO REFUNDS", "CLINICALLY UNPROVEN", "DANCEFLOOR TESTED"];
+  const once = bar.map(t => "<span>" + t + "</span>").join("");
+  document.getElementById("mq").innerHTML = once + once + once + once;
+
+  const qs = [
+    ["How did 2026 treat you?", ["Great", "Fine", "Don't ask"]],
+    ["Do you even like baile funk?", ["Yes", "No", "What is baile funk"]],
+    ["How many hours do you sleep?", ["8", "5", "I run a business"]],
+    ["What are your health goals for 2027?", ["Gym", "Less stress", "None"]],
+    ["Are you 19 or older?", ["Yes", "No"]]
+  ];
+  let i = 0, minor = false;
+  const qt = document.getElementById("qt"), opts = document.getElementById("opts"), prog = document.getElementById("bar");
+  const qBox = document.getElementById("q"), res = document.getElementById("res"), rx = document.getElementById("rx");
+  function show() {
+    prog.style.width = (i / qs.length * 100) + "%";
+    qt.textContent = qs[i][0];
+    opts.innerHTML = qs[i][1].map((o, k) => '<button type="button" data-k="' + k + '">' + o + "</button>").join("");
+  }
+  opts.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (i === qs.length - 1 && b.dataset.k === "1") minor = true;
+    i++;
+    if (i < qs.length) { show(); return; }
+    prog.style.width = "100%";
+    qBox.style.display = "none"; res.classList.add("on");
+    rx.innerHTML = minor
+      ? "We analysed your answers. <b>Come back in 2028.</b> N19, ID checked at the door."
+      : "We analysed your answers carefully. Your plan: <b>BAILAO PILL, 1 dose. 31.12, K2, 23:59.</b><br><span class='small'>Your plan is identical to everyone else's. That is how you know it works.</span>";
+  });
+  document.getElementById("again").addEventListener("click", () => { i = 0; minor = false; res.classList.remove("on"); qBox.style.display = ""; show(); });
+  show();
+
+  const face = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="18" fill="#FFFBEE"/><path d="M16 100c0-22 15-34 34-34s34 12 34 34z" fill="#FFFBEE"/></svg>';
+  const revs = [
+    ["Dr. King", "Kingology, 12 years", "I prescribe it to all my patients. I also prescribe it to myself."],
+    ["Dr. Funk", "Carioca medicine", "Clinically unproven. Personally proven. Twice."],
+    ["Dr. Perreo", "Hip specialist", "Full mobility restored in 4 minutes. Treat your hips like they owe you money."],
+    ["Dr. Bass", "Low frequency therapy", "140 BPM is the correct dose. Anything less is homeopathy."],
+    ["Dr. Carnaval", "Tropical medicine", "Results visible from across the room."],
+    ["Dr. 05:00", "Morning ward", "Patients still dancing at dawn. Recommend the morning dose."],
+    ["Dr. Afterparty", "Intensive care", "Discharged patients at 12:00. Most asked to be readmitted."],
+    ["Dr. Grillz", "Dental", "Every patient left smiling. Shiny."],
+    ["Dr. Bailão", "Our doctor", "I reviewed this product independently. I also invented it."]
+  ];
+  document.getElementById("revs").innerHTML = revs.map(r =>
+    '<div class="rev"><div class="who"><div class="av">' + face + "</div><div><b>" + r[0] + '</b><span class="small">' + r[1] + '</span></div></div><div class="stars">★★★★★</div><span class="ver">✓ Verified expert</span><p>' + r[2] + "</p></div>"
+  ).join("");
+
+  const faqs = [
+    ["Is this a real medicine?", "No. It's a party."],
+    ["Do I need a prescription?", "You need a ticket. Same thing here."],
+    ["Is it safe?", "Drink water. Look after your friends. Go home with the people you came with."],
+    ["Who can take it?", "N19 only. ID checked at the door."],
+    ["Where do I get it?", "The pharmacy is K2, Vilnius. Open from 23:59 on 31.12 until 12:00 on 1 January."],
+    ["How do I cancel my subscription?", "There is no subscription. We're not like that."],
+    ["What about the 30-day money back guarantee?", "No refunds."],
+    ["Is any of this real?", "Only the party. Everything else is made up. Visi veikėjai ir įvykiai yra išgalvoti."]
+  ];
+  document.getElementById("faqs").innerHTML = faqs.map(f => "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>").join("");
+}
+</script>
+</body>
+</html>
