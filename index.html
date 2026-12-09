@@ -362,10 +362,34 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
 .code{padding:0!important;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 7px,#fff 7px 9px) 50% 30%/84% 58% no-repeat,#fff!important;background-clip:border-box!important}
 .hero{padding-bottom:clamp(48px,6vw,96px)}
 @media(max-width:760px){.hero{padding-bottom:var(--s6)}}
-.portrait img{object-position:50% 40%}
+.portrait img{object-position:50% 30%}
 @media(max-width:760px){.portrait{aspect-ratio:4/5}}
 .av span{color:#FFFBEE;font-weight:600;font-size:14px;letter-spacing:.02em}
 .av{background:var(--blue)}
+/* custom player */
+.track{margin-top:var(--s3);max-width:420px;position:relative}
+.rxplay{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:var(--s2);width:100%;min-height:72px;padding:var(--s1) var(--s3) var(--s1) var(--s1);background:#14213D;color:#FFFBEE;border-radius:999px;transition:transform .15s}
+.rxplay:hover{transform:translateY(-1px)}
+.rxplay:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.disc{position:relative;width:56px;height:56px;flex:none}
+.disc>svg{width:100%;height:100%;display:block;animation:spin2 3s linear infinite;animation-play-state:paused}
+.rxplay.on .disc>svg{animation-play-state:running}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.pp{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#FFFBEE;display:grid;place-items:center;box-shadow:0 0 0 3px #14213D}
+.pp svg{width:14px;height:14px}
+.i-pause,.rxplay.on .i-play{display:none}.rxplay.on .i-pause{display:block}
+.meta{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.meta small{font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--or)}
+.meta b{font-size:17px;font-weight:600;margin-top:2px}
+.meta em{font-style:normal;font-size:13px;color:#FFFBEE99}
+.eq{margin-left:auto;display:flex;align-items:flex-end;gap:3px;height:22px}
+.eq i{width:3px;height:30%;background:var(--or);border-radius:2px;transition:height .2s}
+.rxplay.on .eq i{animation:eq .9s ease-in-out infinite}
+.rxplay.on .eq i:nth-child(2){animation-delay:-.3s}.rxplay.on .eq i:nth-child(3){animation-delay:-.6s}.rxplay.on .eq i:nth-child(4){animation-delay:-.15s}.rxplay.on .eq i:nth-child(5){animation-delay:-.45s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+.sp-host{position:absolute;left:0;top:0;width:300px;height:80px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1}
+@media (prefers-reduced-motion:reduce){.disc>svg,.rxplay.on .eq i{animation:none}}
+@media(max-width:760px){.track{max-width:none}}
 </style>
 </head>
 <body>
@@ -397,7 +421,14 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
         <a class="btn buy" href="#pricing">Buy BAILAO PILL</a>
         <a class="btn ghost" href="#quiz">Take the personal quiz</a>
       </div>
-      <div class="track"><iframe title="BAILAO PILL soundtrack on Spotify" src="https://open.spotify.com/embed/track/76fuj0ast41YzXxc6uW2dN?utm_source=generator&theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+      <div class="track">
+        <button type="button" class="rxplay" id="rxplay" aria-label="Play I Feel Vinho by Bonde do Vinho" aria-pressed="false">
+          <span class="disc" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#EE4700"/><circle cx="24" cy="24" r="17" fill="none" stroke="#FFFBEE33" stroke-width="1"/><circle cx="24" cy="24" r="12" fill="none" stroke="#FFFBEE33" stroke-width="1"/><path d="M21.5 16h5v5.5H32v5h-5.5V32h-5v-5.5H16v-5h5.5z" fill="#FFFBEE"/></svg><span class="pp"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#14213D"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#14213D"/></svg></span></span>
+          <span class="meta"><small>PRESCRIBED SOUNDTRACK</small><b>I Feel Vinho</b><em>Bonde do Vinho</em></span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="sp-host" aria-hidden="true"><div id="sp"></div></div>
+      </div>
     </div>
     <div class="stage">
       <div class="rays" aria-hidden="true"></div>
@@ -459,7 +490,7 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
 
 <section class="band doc" id="doctor">
   <div class="wrap">
-    <div class="portrait"><img src="assets/dr_bailao.jpg" alt="Dr. Bailão in a white coat, mask and blue gloves" width="864" height="1080" decoding="async"></div>
+    <div class="portrait"><img src="assets/dr_bailao.jpg" alt="Dr. Bailão in a white coat, hair net and mask" width="864" height="1080" decoding="async"></div>
     <div>
       <h2>Meet our doctor</h2>
       <p><b>Dr. Bailão, MD (Mais Dança)*</b></p>
@@ -609,7 +640,7 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
     document.querySelectorAll("a.buy").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
   }
 
-  const bar = ["G.O.A.T NYE: 12.31 K2 VILNIUS", "CHRISTMAS DOSE: 12.25 KAUNAS", "CLINICALLY UNPROVEN", "DANCEFLOOR TESTED"];
+  const bar = ["G.O.A.T NYE: 12.31 K2 VILNIUS", "CHRISTMAS DOSE: 12.25 KAUNAS", "CLINICALLY UNPROVEN", "0 DOCTORS CONSULTED"];
   const once = bar.map(t => "<span>" + t + "</span>").join("");
   document.getElementById("mq").innerHTML = once + once + once + once;
 
@@ -651,7 +682,7 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
     ["Dr. Bailão", "Our doctor", "I reviewed this product independently. I also invented it.", "dr_bailao_av"]
   ];
   document.getElementById("revs").innerHTML = revs.map(r =>
-    '<div class="rev"><div class="who"><div class="av">' + (r[3] === "dr_bailao_av" ? '<img src="assets/dr_bailao_av.jpg" alt="" width="96" height="96" loading="lazy" decoding="async">' : '<span>' + r[0].replace('Dr. ', '').slice(0, 2).toUpperCase() + '</span>') + '</div><div><b>' + r[0] + '</b><span class="small">' + r[1] + '</span></div></div><div class="stars">★★★★★</div><span class="ver">✓ Verified expert</span><p>' + r[2] + "</p></div>"
+    '<div class="rev"><div class="who"><div class="av">' + '<span>' + r[0].replace('Dr. ', '').slice(0, 2).toUpperCase() + '</span>' + '</div><div><b>' + r[0] + '</b><span class="small">' + r[1] + '</span></div></div><div class="stars">★★★★★</div><span class="ver">✓ Verified expert</span><p>' + r[2] + "</p></div>"
   ).join("");
 
   const faqs = [
@@ -668,6 +699,21 @@ footer .disc{font-size:12px;line-height:1.5;padding-top:var(--s3);border-top:1px
   if (st && cta && "IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => st.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(cta);
   } else if (st) st.classList.add("on");
+  // custom player driving a hidden Spotify embed
+  const TRACK = "76fuj0ast41YzXxc6uW2dN";
+  const rxb = document.getElementById("rxplay");
+  let sp = null;
+  window.onSpotifyIframeApiReady = api => {
+    api.createController(document.getElementById("sp"), { uri: "spotify:track:" + TRACK, width: 300, height: 80 }, c => {
+      sp = c;
+      c.addListener("playback_update", e => { const on = !e.data.isPaused; rxb.classList.toggle("on", on); rxb.setAttribute("aria-pressed", on); });
+    });
+  };
+  const sps = document.createElement("script"); sps.src = "https://open.spotify.com/embed/iframe-api/v1"; sps.async = true; document.body.appendChild(sps);
+  rxb.addEventListener("click", () => {
+    if (sp) { sp.togglePlay(); rxb.classList.toggle("on"); }
+    else window.open("https://open.spotify.com/track/" + TRACK, "_blank", "noopener");
+  });
 }
 </script>
 </body>
