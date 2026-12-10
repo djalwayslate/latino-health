@@ -431,6 +431,22 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
 @media(max-width:760px){.vid-play{bottom:var(--s2);left:var(--s2);width:60px;height:60px}}
 .promo{padding-bottom:var(--s3)}
 .promo+.press{border-top:0;padding-top:var(--s2)}
+/* doctor speech bubbles */
+.portrait-wrap{position:relative}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bub{position:absolute;margin:0;max-width:16ch;padding:10px 16px;border-radius:20px;background:#fff;color:var(--ink);font-size:clamp(14px,1.3vw,17px);font-weight:600;line-height:1.25;letter-spacing:-.01em;box-shadow:0 8px 24px #14213D26;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.bub::after{content:"";position:absolute;bottom:-6px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.bub.or{background:var(--or);color:#fff}
+.b1{top:8%;left:-6%}.b1::after{right:24px}
+.b2{top:30%;right:-8%}.b2::after{left:24px}
+.b3{top:58%;left:-4%}.b3::after{right:24px}
+.b4{bottom:10%;right:-2%}.b4::after{left:20px}
+.doc.in .bub{opacity:1;transform:none}
+.doc.in .b2{transition-delay:.5s}.doc.in .b3{transition-delay:1s}.doc.in .b4{transition-delay:1.5s}
+@media(max-width:760px){.b1{left:4%}.b2{right:4%}.b3{left:4%}.b4{right:4%}.bub{font-size:14px;padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){.bub{opacity:1;transform:none;transition:none}}
+.b2{top:44%;right:-10%}.b3{top:66%}
+@media(max-width:760px){.b1{top:5%}.b2{top:48%;right:3%}.b3{top:70%}}
 </style>
 </head>
 <body>
@@ -501,7 +517,7 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
 <section class="band promo" id="promo">
   <div class="wrap">
     <button type="button" class="vid" id="vid" aria-label="Play the Latino Health commercial">
-      <img src="assets/promo_thumb.jpg" alt="Dr. Bailão in a hair net, mask and lab coat" width="1440" height="810" loading="lazy" decoding="async">
+      <img src="assets/promo_thumb.jpg" alt="Dr. King in a hair net, mask and lab coat" width="1440" height="810" loading="lazy" decoding="async">
       <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFBEE"/></svg></span>
       <span class="vid-tag">The commercial</span>
       <span class="vid-soon" id="vidsoon">Premieres soon</span>
@@ -541,10 +557,18 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
 
 <section class="band doc" id="doctor">
   <div class="wrap">
-    <div class="portrait"><img src="assets/dr_bailao.jpg" alt="Dr. Bailão in a white coat, hair net and mask" width="864" height="1080" decoding="async"></div>
+    <div class="portrait-wrap">
+      <div class="portrait"><img src="assets/dr_bailao.jpg" alt="Dr. King in a white coat, hair net and mask" width="864" height="1080" decoding="async"></div>
+      <div class="bubbles" aria-label="Dr. King on the reviews, the doctor and the quiz">
+        <p class="bub b1">I'm just an emotional guy.</p>
+        <p class="bub b2 or">Aš apie tai nieko nežinojau.</p>
+        <p class="bub b3">Scalinam.</p>
+        <p class="bub b4 or">PPP.</p>
+      </div>
+    </div>
     <div>
       <h2>Meet our doctor</h2>
-      <p><b>Dr. Bailão, MD (Mais Dança)*</b></p>
+      <p><b>Dr. King, MD (Mais Dança)*</b></p>
       <p class="small">*Not a doctor.</p>
       <ul class="creds">
         <li><span>Medical school</span><span>Self-certified</span></li>
@@ -589,22 +613,9 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
 
 <section class="band" id="reviews">
   <div class="wrap">
-    <h2>6 out of 6 doctors recommend it.</h2>
+    <h2>5 out of 5 doctors recommend it.</h2>
     <p>Every doctor verified. By us.</p>
     <div class="revs" id="revs"></div>
-  </div>
-</section>
-
-<section class="band founder" id="founder">
-  <div class="wrap">
-    <h2>A word from our founder</h2>
-    <p>On the reviews, the doctor and the quiz:</p>
-    <div class="lines">
-      <p>"I'm just an emotional guy."</p>
-      <p>"Aš apie tai nieko nežinojau."</p>
-      <p>"Scalinam."</p>
-      <p>"PPP."</p>
-    </div>
   </div>
 </section>
 
@@ -669,7 +680,7 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
       </div>
     </div>
     <div class="legal">
-      <p><b>Parody.</b> Latino Health is not a company, BAILAO PILL is not a medicine or a supplement, and Dr. Bailão is not a doctor. The only thing you can buy here is a ticket to a party.</p>
+      <p><b>Parody.</b> Latino Health is not a company, BAILAO PILL is not a medicine or a supplement, and Dr. King is not a doctor. The only thing you can buy here is a ticket to a party.</p>
       <p>Visi veikėjai, įmonės ir įvykiai yra išgalvoti. Bet koks panašumas į tikrus asmenis ar įmones yra atsitiktinis.</p>
       <p>All characters, companies and events are fictional. Any resemblance to real people or companies is coincidental.</p>
     </div>
@@ -733,12 +744,11 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
   show();
 
   const revs = [
-    ["Dr. King", "Kingology, 12 years", "I prescribe it to myself.", "dr_king"],
     ["Dr. Funk", "Carioca medicine", "Tested on myself. Twice.", "dr_funk"],
     ["Dr. Perreo", "Hip specialist", "Full mobility in 4 minutes.", "dr_perreo"],
     ["Dr. 05:00", "Morning ward", "Patients still dancing at dawn.", "dr_0500"],
     ["Dr. Afterparty", "Intensive care", "Discharged at 12:00. Most came back.", "dr_afterparty"],
-    ["Dr. Bailão", "Our doctor", "I reviewed this product independently. I also invented it.", "dr_bailao_av"]
+    ["Dr. King", "Our doctor", "I reviewed this product independently. I also invented it.", "dr_bailao_av"]
   ];
   document.getElementById("revs").innerHTML = revs.map(r =>
     '<div class="rev"><div class="who"><div class="av">' + '<span>' + r[0].replace('Dr. ', '').slice(0, 2).toUpperCase() + '</span>' + '</div><div><b>' + r[0] + '</b><span class="small">' + r[1] + '</span></div></div><div class="stars">★★★★★</div><span class="ver">✓ Verified expert</span><p>' + r[2] + "</p></div>"
@@ -746,7 +756,7 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
 
   const faqs = [
     ["Is this a real medicine?", "No. It's a party."],
-    ["Do I need a prescription?", "Dr. Bailão prescribes it to everyone. He is not a doctor."],
+    ["Do I need a prescription?", "Dr. King prescribes it to everyone. He is not a doctor."],
     ["Is it safe?", "Drink water. Look after your friends. Go home with the people you came with."],
     ["Who can take it?", "N19. ID at the door."],
     ["Where do I get it?", "K2, Vilnius. 23:59 to 12:00."],
@@ -786,6 +796,9 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
     vid.querySelectorAll(".vid-play,.vid-tag").forEach(x => x.remove());
     vid.appendChild(el);
   });
+  const docSec = document.getElementById("doctor");
+  if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { docSec.classList.add("in"); o.disconnect(); } }), { threshold: .35 }).observe(docSec);
+  else docSec.classList.add("in");
 }
 </script>
 </body>
