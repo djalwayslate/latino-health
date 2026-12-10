@@ -447,6 +447,10 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
 @media (prefers-reduced-motion:reduce){.bub{opacity:1;transform:none;transition:none}}
 .b2{top:44%;right:-10%}.b3{top:66%}
 @media(max-width:760px){.b1{top:5%}.b2{top:48%;right:3%}.b3{top:70%}}
+.vid-count{position:absolute;right:var(--s3);bottom:var(--s3);background:#FFFBEEeb;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);border-radius:20px;padding:10px 18px;text-align:right;line-height:1.1}
+.vid-count small{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.vid-count b{display:block;font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}
+@media(max-width:760px){.vid-count{right:var(--s2);bottom:var(--s2);padding:8px 14px}}
 </style>
 </head>
 <body>
@@ -519,8 +523,7 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
     <button type="button" class="vid" id="vid" aria-label="Play the Latino Health commercial">
       <img src="assets/promo_thumb.jpg" alt="Dr. King in a hair net, mask and lab coat" width="1440" height="810" loading="lazy" decoding="async">
       <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFBEE"/></svg></span>
-      <span class="vid-tag">The commercial</span>
-      <span class="vid-soon" id="vidsoon">Premieres soon</span>
+      <span class="vid-count" id="vidsoon"><small>Premieres Fri 12.11, 12:00</small><b id="cd">--:--:--</b></span>
     </button>
   </div>
 </section>
@@ -793,12 +796,25 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
     const el = document.createElement(isFile ? "video" : "iframe");
     if (isFile) { el.src = VIDEO_URL; el.controls = true; el.autoplay = true; el.playsInline = true; }
     else { el.src = VIDEO_URL + (VIDEO_URL.includes("?") ? "&" : "?") + "autoplay=1"; el.allow = "autoplay; fullscreen; picture-in-picture"; el.allowFullscreen = true; }
-    vid.querySelectorAll(".vid-play,.vid-tag").forEach(x => x.remove());
+    vid.querySelectorAll(".vid-play,.vid-count").forEach(x => x.remove());
     vid.appendChild(el);
   });
   const docSec = document.getElementById("doctor");
   if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { docSec.classList.add("in"); o.disconnect(); } }), { threshold: .35 }).observe(docSec);
   else docSec.classList.add("in");
+  // countdown to premiere: Fri 2026-12-11 12:00 Vilnius (UTC+2)
+  const PREMIERE = Date.parse("2026-12-11T12:00:00+02:00");
+  const cd = document.getElementById("cd");
+  const tick = () => {
+    if (!cd) return;
+    let t = Math.max(0, PREMIERE - Date.now()) / 1000 | 0;
+    if (!t) { const box = document.getElementById("vidsoon"); if (box) box.innerHTML = "<small>Premiere</small><b>Out now</b>"; return; }
+    const d = t / 86400 | 0; t %= 86400;
+    const p = n => String(n).padStart(2, "0");
+    cd.textContent = (d ? d + "d " : "") + p(t / 3600 | 0) + ":" + p((t % 3600) / 60 | 0) + ":" + p(t % 60);
+    setTimeout(tick, 1000);
+  };
+  tick();
 }
 </script>
 </body>
