@@ -520,10 +520,10 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
 
 <section class="band promo" id="promo">
   <div class="wrap">
-    <button type="button" class="vid" id="vid" aria-label="Play the Latino Health commercial">
+    <button type="button" class="vid" id="vid" aria-label="Latino Kings on Instagram, the commercial premieres there">
       <img src="assets/promo_thumb.jpg" alt="Dr. King in a hair net, mask and lab coat" width="1440" height="810" loading="lazy" decoding="async">
       <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFBEE"/></svg></span>
-      <span class="vid-count" id="vidsoon"><small>Premieres Fri 12.11, 12:00</small><b id="cd">--:--:--</b></span>
+      <span class="vid-count" id="vidsoon"><small>Premieres Fri 12.11, 12:00 on IG</small><b id="cd">--:--:--</b></span>
     </button>
   </div>
 </section>
@@ -791,7 +791,7 @@ footer .big{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.04em
   const vid = document.getElementById("vid");
   if (VIDEO_URL) document.getElementById("vidsoon").remove();
   vid.addEventListener("click", () => {
-    if (!VIDEO_URL) return;
+    if (!VIDEO_URL) { window.open("https://www.instagram.com/latinokings_/", "_blank", "noopener"); return; }
     const isFile = /\.mp4($|\?)/.test(VIDEO_URL);
     const el = document.createElement(isFile ? "video" : "iframe");
     if (isFile) { el.src = VIDEO_URL; el.controls = true; el.autoplay = true; el.playsInline = true; }
